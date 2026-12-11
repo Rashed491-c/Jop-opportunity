@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نظام التقديم الذكي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: تنفيذي هادئ، كجدول مواعيد سويسري: أرقام كبيرة، خطوط حادة، لا زخرفة
    IDEA: سجل عمليات / دفتر قيد للتوظيف — كل صف له حالة ومصدر وإثبات
@@ -13,12 +13,12 @@
    COLOUR+TYPE: أبيض/أسود مع أحمر إشارة، وألوان حالات وظيفية؛ IBM Plex Sans Arabic
    LAYOUT: شريط جانبي يمين، محتوى بحافة صارمة، خط علوي سميك لكل قسم */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0e0e);--panel:light-dark(#f6f6f4,#171717);--ink:light-dark(#111,#f1f1f1);
---mute:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#e3e3e0,#2a2a2a);--acc:#e4002b;
---ok:light-dark(#1a7f37,#3fb950);--bad:light-dark(#c62828,#f85149);--warn:light-dark(#b45309,#f0a33a);--info:light-dark(#1d4ed8,#6ea8fe);--neu:light-dark(#6b7280,#9ca3af)}
+--bg:light-dark(#f3f2ef,#14181c);--panel:light-dark(#ffffff,#1d2226);--ink:light-dark(#191919,#e9e9e9);
+--mute:light-dark(#666666,#a8adb3);--line:light-dark(#e0dfdc,#33393f);--acc:light-dark(#0a66c2,#70b5f9);
+--ok:light-dark(#1e7b34,#57c27a);--bad:light-dark(#c62828,#f17b7b);--warn:light-dark(#915e00,#f0b44c);--info:light-dark(#0a66c2,#70b5f9);--neu:light-dark(#6b7280,#9ca3af)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 "Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip}
 a{color:var(--info)}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 nav.side{background:var(--ink);color:var(--bg);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
@@ -86,6 +86,55 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:860px){.app{grid-template-columns:1fr}nav.side{position:fixed;inset:0 0 0 auto;width:260px;transform:translateX(100%);transition:transform .2s;z-index:15}nav.side.open{transform:none}.menu-btn{display:inline-block}}
 @media(prefers-reduced-motion:reduce){nav.side{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.kv{grid-template-columns:1fr}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+
+/* ===== واجهة 4: منصة وظائف ببطاقات ===== */
+.app{display:block;min-height:100vh}
+nav.side{position:sticky;top:0;z-index:15;height:auto;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line);padding:0 max(3vw,16px);flex-direction:row;align-items:center;gap:18px;overflow:visible;box-shadow:0 1px 3px rgb(0 0 0/.05)}
+nav.side .brand{border:0;margin:0;padding:12px 0;font-size:18px;color:var(--acc);white-space:nowrap;flex:none}
+nav.side .brand span,nav.side .brand br{display:none}
+#navlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+#navlinks::-webkit-scrollbar{display:none}
+nav.side a{flex:none;color:var(--mute);border-radius:0;padding:14px 8px 11px;border-bottom:3px solid transparent;font-size:14.5px;min-height:52px;white-space:nowrap;gap:6px;justify-content:center}
+nav.side a:hover{background:transparent;color:var(--ink)}
+nav.side a.on{background:transparent;color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+nav.side .cnt{background:#cc1016;color:#fff;font-size:11.5px;padding:0 7px}
+nav.side .foot{margin:0;padding:0;display:flex;gap:8px;align-items:center;flex:none}
+nav.side .foot button{width:auto!important;margin:0!important;min-height:36px;color:var(--mute)!important;border-color:var(--line)!important;border-radius:99px;font-size:13px;padding:4px 12px}
+#capsMini{display:none}
+.menu-btn{display:none!important}
+main{max-width:1240px;margin:auto;padding:clamp(16px,3vw,32px) max(3vw,16px) 80px}
+h1{font-size:clamp(24px,3.2vw,32px);font-weight:700}
+h2{border-top:0;padding-top:0;font-size:19px}
+.sub{font-size:14.5px}
+.kpis{gap:12px;background:none;border:0;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.kpi b{color:var(--ink)}
+.card,.app-card{background:var(--panel);border-radius:10px}
+.bar i{background:var(--acc);border-radius:99px}
+.pill{border:0;background:color-mix(in srgb,currentColor 13%,transparent);font-weight:600}
+button{border-radius:99px;font-weight:600;background:var(--acc);border-color:var(--acc);color:#fff}
+button.ghost{background:transparent;color:var(--acc);border-color:var(--acc)}
+button.red{background:var(--acc);border-color:var(--acc)}
+input,select,textarea{background:var(--panel);border-radius:8px}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+table{background:var(--panel);border-radius:10px;overflow:hidden}
+#modal .box{border-top:0;border-radius:14px}
+.toast{border-radius:10px}
+.note{border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:12px}
+.jcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s}
+.jcard:hover{box-shadow:0 4px 14px rgb(0 0 0/.08)}
+.jcard.sel{outline:2px solid var(--acc)}
+.jhead{display:flex;gap:10px;align-items:flex-start}
+.jhead>div{flex:1}
+.jhead b{font-size:16px;line-height:1.35;display:block}
+.logo{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
+.jcard .chs{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+.jact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.jact button{white-space:nowrap}.jact button:first-child{flex:1}
+.score{font-size:24px;font-weight:700;line-height:1}
+@media(max-width:860px){nav.side{flex-wrap:wrap;gap:0 8px;position:sticky;inset:auto;width:auto;transform:none;height:auto}nav.side .brand{font-size:16px;flex:1;padding:10px 0 4px}nav.side .foot{padding-top:6px}#navlinks{order:3;flex:0 0 100%;margin-inline:-6px}nav.side a{min-height:44px;padding:10px 8px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.jcard{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -115,7 +164,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <div class="brand">نظام التقديم الذكي<br><span style="font-size:13px;font-weight:400;opacity:.8">V1.1 · استخدام شخصي</span></div>
   <div id="navlinks"></div>
   <div class="foot">
-    <button class="ghost sm" id="themeBtn" style="color:inherit;border-color:currentColor;width:100%">تبديل الوضع الفاتح/الداكن</button>
+    <button class="ghost sm" id="themeBtn" style="color:inherit;border-color:currentColor;width:100%">الوضع الليلي</button>
     <div id="capsMini" style="margin-top:10px"></div>
     <button class="ghost sm" id="logoutBtn" style="color:inherit;border-color:currentColor;width:100%;margin-top:10px;display:none">تسجيل الخروج</button>
   </div>
@@ -171,6 +220,7 @@ const fmtDT=d=>d?new Date(d).toLocaleString("ar-SA-u-ca-gregory",{dateStyle:"med
 const uid=p=>p+"-"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
 const pill=s=>`<span class="pill ${ST_CLASS[s]||"neu"}">${esc(s)}</span>`;
 const jobName=c=>(JOBS.find(j=>j[0]===c)||[c,c||"—"])[1];
+const logoColor=n=>{let h=0;for(const ch of String(n||""))h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h} 55% 38%)`};
 const secName=c=>(SECTORS.find(j=>j[0]===c)||[c,c||"—"])[1];
 const norm=s=>String(s||"").toLowerCase().replace(/شركة|company|co\.|ltd|llc|ال/g,"").replace(/[^\p{L}\p{N}]/gu,"");
 const hash=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))|0;return (h>>>0).toString(36)};
@@ -293,7 +343,7 @@ R.dashboard=()=>{
 function searchPanel(type){
   const list=S.searches.filter(s=>s.type===type).sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
   const chips=(arr,name)=>arr.map(([c,t])=>`<label class="chk"><input type="checkbox" name="${name}" value="${c}" checked> ${t}</label>`).join("");
-  return `<details class="card" ${list.length?"":"open"}><summary style="cursor:pointer;font-weight:600">طلب بحث جديد عبر الإنترنت</summary>
+  return `<details class="card"><summary style="cursor:pointer;font-weight:600">طلب بحث جديد عبر الإنترنت</summary>
   <div class="note i">البحث الفعلي في المواقع (CMA، SAMA، LinkedIn، جدارات…) ينفّذه Claude في محادثة المشروع، لأن صفحة النظام لا تستطيع تصفح الإنترنت مباشرة. احفظ الطلب هنا ثم اكتب في المحادثة: «نفّذ طلبات البحث». ستظهر النتائج في الجدول أدناه مع روابط مصادرها وتاريخ التحقق.</div>
   <form data-form="search-${type}">
   ${type==="companies"?`<h3>القطاعات</h3><div class="row">${chips(SECTORS,"sec")}</div><h3>الحجم</h3><div class="row"><label class="chk"><input type="checkbox" name="tier" value="11-50" checked> 11–50</label><label class="chk"><input type="checkbox" name="tier" value="51-200" checked> 51–200</label></div>`
@@ -319,14 +369,14 @@ R.companies=()=>{
   <label>الإيميل<select data-filter="companies.em"><option value="">الكل</option><option value="hr" ${f.em==="hr"?"selected":""}>لديها إيميل توظيف</option><option value="senior" ${f.em==="senior"?"selected":""}>إيميل مسؤول فقط</option><option value="none" ${f.em==="none"?"selected":""}>بدون إيميل</option></select></label><label>الترتيب<select data-filter="companies.sort"><option value="">الأحدث</option><option value="emp" ${f.sort==="emp"?"selected":""}>عدد الموظفين</option></select></label>
   <button class="ghost" data-act="company-new">+ إضافة شركة يدويًا</button></div>
   ${L.length?`<div class="row"><button class="ghost sm" data-act="sel-all" data-col="companies" data-ids="${L.map(c=>c.id).join(",")}">تحديد الظاهر</button><button class="ghost sm" data-act="sel-none" data-col="companies">إلغاء التحديد</button><span>المحدد: <b>${sel.size}</b></span>${sel.size?`<button class="red" data-act="prepare" data-track="proactive">تجهيز التقديم (${sel.size})</button>`:""}</div>
-  <div class="scroll"><table class="stack"><thead><tr><th></th><th>الشركة</th><th>القطاع</th><th>الموظفون</th><th>الترخيص</th><th>المطابقة</th><th>قنوات التوظيف</th><th>المصادر</th><th></th></tr></thead><tbody>
-  ${L.map(c=>{const ch=S.channels.filter(x=>x.companyId===c.id);return `<tr><td><input type="checkbox" data-act="sel" data-col="companies" data-id="${c.id}" ${sel.has(c.id)?"checked":""} aria-label="تحديد"></td>
-  <td><b>${esc(c.name)}</b>${c.nameEn?`<div class="small">${esc(c.nameEn)}</div>`:""}${c.website?`<div>${link(c.website,"الموقع")}${c.linkedin?" · "+link(c.linkedin,"LinkedIn"):""}</div>`:""}</td>
-  <td>${esc(secName(c.sector))}</td><td class="num">${esc(c.employees??"—")}</td><td>${c.licenseRequired?(c.licenseVerified===true?`<span class="ok">موثّق</span> ${esc(c.license||"")}`:`<span class="warn">غير موثّق</span>`):"لا ينطبق"}</td>
-  <td>${pill(c.ev.status)}${c.ev.reasons.length?`<div class="small">${c.ev.reasons.map(esc).join("<br>")}</div>`:""}</td>
-  <td>${ch.length?ch.map(x=>`<div>${x.kind==="senior"?`<span class="pill warn">مسؤول كبير</span> `:x.email?`<span class="pill ok">توظيف</span> `:""}${x.email?esc(x.email):link(x.applyUrl,"رابط التقديم")}${x.contact||x.title?`<div class="small">${esc([x.contact,x.title].filter(Boolean).join(" — "))}</div>`:""}<span class="small">${link(x.source,"المصدر")} · ${fmtD(x.verifiedAt)}</span></div>`).join(""):`<span class="small">لا توجد</span>`}<button class="ghost sm" data-act="channel-new" data-id="${c.id}">+ قناة</button></td>
-  <td>${(c.sources||[]).map((s,i)=>link(s,"مصدر "+(i+1))).join(" ")}<div class="small">${fmtD(c.verifiedAt)}</div></td>
-  <td><button class="ghost sm" data-act="company-edit" data-id="${c.id}">تعديل</button></td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">لا توجد شركات محفوظة بعد. احفظ طلب بحث أعلاه، أو أضف شركة يدويًا.</div>`}`;
+  <div class="cards">${L.map(c=>{const ch=S.channels.filter(x=>x.companyId===c.id);return `<article class="jcard ${sel.has(c.id)?"sel":""}">
+  <div class="jhead"><span class="logo" style="background:${logoColor(c.name)}">${esc((c.name||"؟").replace(/^ال/,"").trim().charAt(0))}</span><div><b>${esc(c.name)}</b>${c.nameEn?`<div class="small">${esc(c.nameEn)}</div>`:""}</div><input type="checkbox" data-act="sel" data-col="companies" data-id="${c.id}" ${sel.has(c.id)?"checked":""} aria-label="تحديد ${esc(c.name)}"></div>
+  <div class="small">${esc(secName(c.sector))} · الرياض · ${c.employees?esc(c.employees)+" موظف":esc(c.employeesRange||"عدد الموظفين غير معروف")}</div>
+  <div>${pill(c.ev.status)} ${c.licenseRequired?(c.licenseVerified===true?`<span class="pill ok">ترخيص موثّق</span>`:`<span class="pill warn">ترخيص غير موثّق</span>`):""}</div>
+  ${c.ev.reasons.length?`<div class="small">${c.ev.reasons.map(esc).join("<br>")}</div>`:""}
+  <div class="chs">${ch.length?ch.map(x=>`<div>${x.kind==="senior"?`<span class="pill warn">مسؤول كبير</span> `:x.email?`<span class="pill ok">توظيف</span> `:""}${x.email?esc(x.email):link(x.applyUrl,"رابط التقديم")}${x.contact||x.title?`<div class="small">${esc([x.contact,x.title].filter(Boolean).join(" — "))}</div>`:""}</div>`).join(""):`<span class="small">لا توجد قناة توظيف بعد</span>`}</div>
+  <div class="small">${c.website?link(c.website,"الموقع")+" · ":""}${c.linkedin?link(c.linkedin,"LinkedIn")+" · ":""}${(c.sources||[]).map((u,i)=>link(u,"مصدر "+(i+1))).join(" ")}</div>
+  <div class="jact"><button data-act="prep-one" data-col="companies" data-track="proactive" data-id="${c.id}">جهّز التقديم</button><button class="ghost sm" data-act="channel-new" data-id="${c.id}">+ قناة</button><button class="ghost sm" data-act="company-edit" data-id="${c.id}">تعديل</button></div></article>`}).join("")}</div>`:`<div class="empty">لا توجد شركات محفوظة بعد. احفظ طلب بحث أعلاه، أو أضف شركة يدويًا.</div>`}`;
 };
 
 R.jobs=()=>{
@@ -348,14 +398,14 @@ R.jobs=()=>{
   <label>الترتيب<select data-filter="jobs.sort"><option value="">الأحدث</option><option value="score" ${f.sort==="score"?"selected":""}>درجة الملاءمة</option></select></label>
   <button class="ghost" data-act="job-new">+ إضافة وظيفة يدويًا</button></div>
   ${L.length?`<div class="row"><button class="ghost sm" data-act="sel-all" data-col="jobs" data-ids="${L.map(c=>c.id).join(",")}">تحديد الظاهر</button><button class="ghost sm" data-act="sel-none" data-col="jobs">إلغاء التحديد</button><span>المحدد: <b>${sel.size}</b></span>${sel.size?`<button class="red" data-act="prepare" data-track="vacancy">تجهيز التقديم (${sel.size})</button>`:""}</div>
-  <div class="scroll"><table class="stack"><thead><tr><th></th><th>الوظيفة</th><th>المجال</th><th>الراتب</th><th>المطابقة</th><th>الملاءمة</th><th>الاكتمال</th><th>الإعلان</th><th></th></tr></thead><tbody>
-  ${L.map(j=>`<tr><td><input type="checkbox" data-act="sel" data-col="jobs" data-id="${j.id}" ${sel.has(j.id)?"checked":""} aria-label="تحديد"></td>
-  <td><b>${esc(j.title)}</b>${titleMatch(j.title)?` <span class="pill ok">مسمى مستهدف</span>`:""}<div>${esc(j.companyName||"—")}</div><div class="small">${esc(j.city||"")} · ${fmtD(j.postedAt)}</div></td><td>${esc(jobName(j.domain))}</td>
-  <td class="num">${j.salary?Number(j.salary).toLocaleString("ar-SA")+" ر.س":"غير معلن"}</td>
-  <td>${pill(j.ev.status)}${j.ev.reasons.length?`<div class="small">${j.ev.reasons.map(esc).join("<br>")}</div>`:""}</td>
-  <td><b class="num" style="font-size:20px">${j.sc.score??"—"}</b> <span class="pill ${j.pr[1]}">${j.pr[0]}</span></td><td class="num">${j.sc.completeness}%</td>
-  <td>${link(j.url,"الإعلان")}<div class="small">${esc(j.source||"")}</div><div class="small">${esc(j.state||"متاحة")}</div></td>
-  <td><button class="ghost sm" data-act="job-view" data-id="${j.id}">التفاصيل</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">لا توجد وظائف محفوظة بعد.</div>`}`;
+  <div class="cards">${L.map(j=>`<article class="jcard ${sel.has(j.id)?"sel":""}">
+  <div class="jhead"><span class="logo" style="background:${logoColor(j.companyName||j.title)}">${esc((j.companyName||j.title||"؟").replace(/^ال/,"").trim().charAt(0))}</span><div><b>${esc(j.title)}</b><div class="small">${esc(j.companyName||"—")}</div></div><input type="checkbox" data-act="sel" data-col="jobs" data-id="${j.id}" ${sel.has(j.id)?"checked":""} aria-label="تحديد ${esc(j.title)}"></div>
+  <div class="small">${esc(j.city||"—")} · ${esc(jobName(j.domain))} · ${j.salary?Number(j.salary).toLocaleString("ar-SA")+" ر.س":"الراتب غير معلن"} · ${fmtD(j.postedAt)}</div>
+  <div>${pill(j.ev.status)} ${titleMatch(j.title)?`<span class="pill ok">مسمى مستهدف</span>`:""} ${j.state&&j.state!=="متاحة"?`<span class="pill warn">${esc(j.state)}</span>`:""}</div>
+  ${j.ev.reasons.length?`<div class="small">${j.ev.reasons.map(esc).join("<br>")}</div>`:""}
+  <div class="row"><span class="score">${j.sc.score??"—"}</span><span class="pill ${j.pr[1]}">${j.pr[0]}</span><span class="small">اكتمال البيانات ${j.sc.completeness}%</span></div>
+  <div class="small">${link(j.url,"الإعلان")} · ${esc(j.source||"")}</div>
+  <div class="jact"><button data-act="prep-one" data-col="jobs" data-track="vacancy" data-id="${j.id}">جهّز التقديم</button><button class="ghost sm" data-act="job-view" data-id="${j.id}">التفاصيل</button></div></article>`).join("")}</div>`:`<div class="empty">لا توجد وظائف محفوظة بعد.</div>`}`;
 };
 
 function appCard(a){
@@ -561,6 +611,7 @@ document.addEventListener("click",async e=>{
   case "job-del":confirmBox("حذف الوظيفة؟","حذف",async()=>{await del("jobs",id)});break;
   case "search-del":await del("searches",id);break;
   case "prepare":prepareModal(el.dataset.track);break;
+  case "prep-one":UI.sel[el.dataset.col]=new Set([id]);prepareModal(el.dataset.track);break;
   case "app-edit":appEditModal(byId("applications",id));break;
   case "app-view":{const a=byId("applications",id);openModal(appCard(a)+`<h3>سجل الحالة</h3><ul>${(a.history||[]).map(h=>`<li>${fmtDT(h.at)} — ${esc(h.s)}${h.note?" ("+esc(h.note)+")":""}</li>`).join("")}</ul><button class="ghost" data-act="modal-close">إغلاق</button>`);break}
   case "app-approve":{const a=byId("applications",id);confirmBox(`اعتماد الطلب ${a.num} إلى ${a.companyName} بالنسخة المعروضة الآن؟ هذا اعتماد لهذا الطلب فقط.`,"اعتماد",async()=>{a.status="معتمد";a.approvedHash=appHash(a);a.approvedAt=now();a.history=[...(a.history||[]),{at:now(),s:"معتمد"}];await save("applications",a);logOp("اعتماد طلب",a.num+" "+a.companyName);toast("تم اعتماد الطلب. أكمل الإرسال ثم أكّده بالإثبات.","ok")});break}
